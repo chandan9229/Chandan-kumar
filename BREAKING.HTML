@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All India News Provider</title>
+    <style>
+        /* --- CSS (डिज़ाइन) --- */
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        
+        /* हेडर */
+        header { background-color: #d32f2f; color: white; padding: 20px; text-align: center; }
+        header h1 { margin: 0; text-transform: uppercase; }
+        header p { margin: 5px 0 0; opacity: 0.9; }
+        
+        /* मेनू */
+        nav { background-color: #333; overflow: hidden; }
+        nav a { float: left; display: block; color: white; text-align: center; padding: 12px 20px; text-decoration: none; }
+        nav a:hover { background-color: #ddd; color: black; }
+        
+        /* सर्च बॉक्स */
+        .search-container { text-align: center; padding: 15px; background: white; border-bottom: 1px solid #ddd; }
+        .search-box { width: 80%; padding: 10px; border: 2px solid #d32f2f; border-radius: 5px; font-size: 16px; }
+
+        /* मुख्य लेआउट */
+        .container { display: flex; flex-wrap: wrap; padding: 20px; }
+        .main-news { flex: 70%; background-color: white; padding: 20px; border-radius: 5px; }
+        .sidebar { flex: 30%; background-color: #e0e0e0; padding: 20px; margin-left: 20px; border-radius: 5px; height: fit-content; }
+        
+        /* बड़ा लाल ब्रेकिंग न्यूज़ बॉक्स */
+        .hero-news {
+            background-color: #ff0000; 
+            min-height: 30px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid #999;
+        }
+        .hero-inner {
+            background-color: #ff0000; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            width: 80%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* लाइव न्यूज़ लिस्ट डिज़ाइन */
+        .news-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .news-title { font-size: 18px; font-weight: bold; color: #333; text-decoration: none; display: block; margin-bottom: 5px;}
+        .news-title:hover { color: #d32f2f; }
+        .news-date { font-size: 10px; color: gray; }
+        
+        /* बटन */
+        .btn { background: #333; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4cap; }
+        .btn:hover { background: #555; }
+
+        /* मोबाइल सेटिंग्स */
+        @media (max-width: 500px) {
+            .container { flex-direction: column; }
+            .sidebar { margin-left: 1px; margin-top: 20px; }
+            .search-box { width: 100%; }
+        }
+
+        /* एनिमेशन */
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+    
+</head>
+<body>
+
+    <header>
+        <h1>Breaking News</h1>
+        <p>ALL INDIA NEWS PROVIDER</p>
+    </header>
+
+    <div style="background-color: #000; color: #fff; padding: 10px; overflow: hidden; white-space: nowrap;">
+        <span style="background-color: #d32f2f; padding: 6cap 10px; font-weight: bold; margin-right: 10px; animation: blink 2s infinite;">LIVE UPDATES:</span>
+        <marquee behavior="scroll" direction="left" scrollamount="6" style="display: inline-block; vertical-align: middle; width: 80%;">
+            🔴 भारत बंद: आज देशभर में चक्का जाम... &nbsp;&nbsp;|&nbsp;&nbsp; 
+            🔴 T20 वर्ल्ड कप: भारत की शानदार जीत... &nbsp;&nbsp;|&nbsp;&nbsp; 
+            🔴 अमृतसर: पुलिस ने पकड़ी बड़ी खेप... &nbsp;&nbsp;|&nbsp;&nbsp; 
+            🔴 चन्द्र यान 3: नया मिशन शुरू...
+        </marquee>
+    </div>
+
+    <nav>
+        <a href="#" onclick="filterNews('')">Home</a>
+        <a href="#">Politics</a>
+        <a href="#">Sports</a>
+        <a href="#">Entertainment</a>
+    </nav>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Searching... (Example: Cricket, Modi, Weather)" onkeyup="searchNews()">
+    </div>
+
+    <div class="container">
+        <div class="main-news">
+            
+            <h2>1. आज की सबसे बड़ी ब्रेकिंग न्यूज़</h2>
+            <div class="hero-news">
+                <div class="hero-inner">
+                    <span style="font-size: 30px; font-weight: bold; text-transform: uppercase; animation: blink 1s infinite; display:block;">
+                        🚨 BREAKING NEWS 🚨
+                    </span>
+                    <p style="margin: 5px 0; font-size: 20px;">
+                        ALL INDIA NEWS PROVIDER LIVE UPDATE
+                    </p>
+                    <button class="btn" style="background: white; color: red; font-weight: bold;">READ MORE</button>
+                </div>
+            </div>
+
+            <h2 style="border-bottom: 2px solid #d32f2f; padding-bottom: 5px; margin-top: 15px;">🔥 Live News Updates</h2>
+            <div id="news-container">
+                <div style="text-align: center; padding: 20px; color: #d32f2f;">LOADING PLEASE WAIT... ⏳</div>
+            </div>
+            
+            <br>
+            <button class="btn" onclick="fetchNews()" style="width: 100%;">🔄 REFRESH NEWS</button>
+        </div>
+
+        <div class="sidebar">
+            <h3>ट्रेंडिंग (Trending)</h3>
+            <ul>
+                <li>क्रिकेट मैच स्कोर</li>
+                <li>नई फिल्म रिलीज़</li>
+                <li>बाज़ार के भाव</li>
+                <li>वायरल वीडियो</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 My News Website | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        let allNewsData = []; // डेटा स्टोर करने के लिए
+
+        async function fetchNews() {
+            const container = document.getElementById('news-container');
+            
+            try {
+                // Google News Hindi से डेटा लाना
+                const response = await fetch('https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi');
+                const data = await response.json();
+                
+                allNewsData = data.items; // डेटा सेव किया
+                renderNews(allNewsData);  // स्क्रीन पर दिखाया
+
+            } catch (error) {
+                container.innerHTML = '<p style="color:red; text-align:center;">⚠ नेटवर्क चेक करें, न्यूज़ लोड नहीं हो रही।</p>';
+            }
+        }
+
+        // न्यूज़ दिखाने का फंक्शन
+        function renderNews(newsList) {
+            const container = document.getElementById('news-container');
+            container.innerHTML = ''; // पुराना साफ करो
+
+            if (newsList.length === 0) {
+                container.innerHTML = '<p>❌ कोई खबर नहीं मिली।</p>';
+                return;
+            }
+
+            // सिर्फ टॉप 10 खबरें दिखाएं
+            newsList.slice(0, 10).forEach(item => {
+                const newsDiv = document.createElement('div');
+                newsDiv.className = 'news-item';
+                newsDiv.innerHTML = `
+                    <div class="news-date">📅 ${item.pubDate}</div>
+                    <a href="${item.link}" target="_blank" class="news-title">${item.title}</a>
+                    <div style="color: #666; font-size: 14px;">${item.description ? item.description.replace(/<[^>]*>?/gm, '').substring(0, 100) + '...' : ''}</div>
+                `;
+                container.appendChild(newsDiv);
+            });
+        }
+
+        // सर्च फंक्शन
+        function searchNews() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allNewsData.filter(item => item.title.toLowerCase().includes(query));
+            renderNews(filtered);
+        }
+
+        // वेबसाइट खुलते ही न्यूज़ लोड करें
+        fetchNews();
+    </script>
+
+</body>
+</html>
